@@ -61,7 +61,10 @@ Blue blocks are hand-written VHDL. Sand-coloured blocks are Xilinx IP. The figur
 | `IIN` | Y7 | `I_out` |
 | `QIN` | Y9 | `Q_out` |
 | `3V3`, `GND` | 3.3 V, GND | supply |
-| – | T11 | `rx_pin_0`, from the TX pin of a 3.3 V USB-UART adapter |
+| – | T11 | `rx_pin_0`, the text to send. From the TX pin of a 3.3 V USB-UART adapter |
+| `MCU_TX`, `MCU_RX` | not used here | Radio console. Connect a second USB-UART adapter |
+
+The PMOD also brings the radio console to the FPGA, but this design does not use it yet.
 
 Connect the TX SMA to the receiver with a cable and 30–40 dB of attenuation.
 
@@ -81,7 +84,7 @@ launch_runs impl_1 -to_step write_bitstream -jobs 8
 
 ### 3. Start the radio
 
-In the [board's console](../../firmware/README.md), at 115200 baud:
+In the [radio console](../../firmware/README.md#first-power-up), at 115200 baud:
 
 ```
 freq 433

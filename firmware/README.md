@@ -20,6 +20,11 @@ To use the console in your own project, copy `Core/Src/main.c` over the generate
 
 > **Connect an antenna or a 50 Ω load to the TX SMA before you apply power.** The firmware enables RX, TX and the PA at start-up, at 446.1 MHz.
 
+The console UART is on the PMOD, next to the I/Q signals. There are two ways to reach it:
+
+- **Through the FPGA.** Connect `MCU_TX` and `MCU_RX` to your FPGA board's own USB-UART in the top level. Your design can also send the commands itself.
+- **Directly.** Connect a 3.3 V USB-UART adapter: its RX to `MCU_TX`, its TX to `MCU_RX`, and GND to GND.
+
 Open a terminal at **115200 8N1, local echo off**. Then:
 
 ```

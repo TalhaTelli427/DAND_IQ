@@ -21,21 +21,10 @@
 Dand-IQ is a small full-duplex radio front end built around the Semtech SX1255. It plugs into a 12-pin PMOD header and leaves all of the signal processing to you.
 
 - **The radio is raw.** The SX1255 runs in Mode A, so the FPGA sends and receives 1-bit ΣΔ I/Q at 36 MHz. There is no modem or filter in between.
-- **Control is separate from data.** An STM32G031 sets frequency, gain and mode from a serial console. Retuning never touches the bitstream.
+- **Control is separate from data.** An STM32G031 sets frequency, gain and mode. Its UART is on the PMOD too, so the FPGA can control the radio or pass the console on to your PC.
 - **Everything is in this repository.** KiCad project, gerbers, firmware, VHDL, GNU Radio receiver and host tools.
 
-```mermaid
-flowchart LR
-    PC["PC terminal"] <-->|"UART 115200"| MCU
-    FPGA["Your FPGA"] -->|"I, Q (1-bit)"| LS
-    subgraph BOARD["Dand-IQ PMOD"]
-        MCU["STM32G031<br/>control"] <-->|SPI| SX["SX1255<br/>radio"]
-        LS["Level shifter<br/>3.3 V to 3.0 V"] --> SX
-    end
-    SX -->|"I, Q (1-bit) + 36 MHz clock"| FPGA
-    SX -->|TX SMA| A1(("TX"))
-    A2(("RX")) -->|RX SMA| SX
-```
+<img src="docs/images/board-overview.svg" alt="Overview: every signal between the board and the FPGA goes through the PMOD, including the control UART" width="100%">
 
 ## Examples
 
@@ -52,7 +41,7 @@ Each example is a complete project in its own folder: FPGA source, receiver, hos
 1. **Get a board.** Order it with the gerbers, BOM and placement file in [`hardware/fab`](hardware/fab/). [`hardware/README.md`](hardware/README.md) covers the order settings.
 2. **Flash the STM32** over the 3-pin SWD header. See [`firmware/README.md`](firmware/README.md).
 3. **Put an antenna or a 50 Ω load on the TX SMA, then apply power.** The firmware switches the transmitter and its PA on at start-up, at 446.1 MHz.
-4. **Open the console** at 115200 8N1, type `freq 433`, then `stat` to check that both PLLs are locked.
+4. **Open the console** at 115200 8N1. `MCU_TX` and `MCU_RX` are on the PMOD: route them through the FPGA to your board's USB-UART, or connect a 3.3 V USB-UART adapter to them. Type `freq 433`, then `stat` to check that both PLLs are locked.
 5. **Run [example 01](examples/01-qpsk-uart-tx/).**
 
 ## Board at a glance
