@@ -1,0 +1,29 @@
+Designator,Qty,Value,Package,MPN,Fitted,Note
+C1 C2 C3 C4 C5 C9 C10 C11 C22 C26,10,100n,0402,,yes,
+C6 C7 C23 C24 C25,5,1u,0402,,yes,
+C8,1,4.7u,0402,,yes,
+C12 C13,2,12p,0402,,yes,Crystal load
+C15,1,0R,0402,,yes,0R link in a capacitor position
+C18,1,27p,0402,,yes,TX match
+C19,1,33p,0402,,yes,TX match / DC block
+C21,1,10n,0402,,yes,
+D1 D2 D3,3,LED,0603,,yes,
+FB1 FB2,2,BLM15AX601SN1D,0402,BLM15AX601SN1D,yes,
+J1,1,PMOD,PinHeader_2x06_P2.54mm_Horizontal,,yes,2x06 2.54 mm right-angle male header (PMOD)
+J2 J3,2,SMA,SMA edge mount,EMPCB.SMAFSTJ.B.HT,yes,"SMA edge mount, 1.6 mm board. Hand solder."
+J4,1,SWD,PinHeader_1x03_P2.54mm_Vertical,,yes,1x03 2.54 mm male header (SWD)
+L1,1,39nH,0402,,yes,RX match
+L2,1,82nH,0402,,yes,RX match
+L3,1,0R,0402,,yes,0R link in an inductor position
+R1,1,1k,0402,,yes,
+R2 R3 R11 R16,4,10k,0402,,yes,
+R4 R5 R6 R9 R10 R13 R14 R15,8,33R,0402,,yes,
+R7 R8 R17,3,2k,0402,,yes,
+U1,1,SX1255,QFN-32 5x5 mm,SX1255IWLTRT,yes,Schematic symbol reads SX1257 (same footprint and pinout). Fit SX1255 for 400-510 MHz.
+U2,1,STM32G031F6P6,TSSOP-20,STM32G031F6P6,yes,
+U3,1,TXU0104RUTR,UQFN-12 (RUT),TXU0104RUTR,yes,
+U4,1,TPS7A2030PDBVR,SOT-23-5,TPS7A2030PDBVR,yes,3.0 V output
+Y1,1,ABM12W-36.0000MHZ-8-B1U-T3,1.6 x 1.2 mm,ABM12W-36.0000MHZ-8-B1U-T3,yes,"36 MHz, CL 8 pF"
+C14 C16 C17 C20,4,-,0402,,no,Matching pad
+J5,1,SMA,SMA edge mount,EMPCB.SMAFSTJ.B.HT,no,"EXT_CLK SMA, only with R12"
+R12,1,0R,0402,,no,Fit only to feed an external clock into XTB

@@ -56,6 +56,17 @@ __pycache__/
 venv/
 
 # ---------------------------------------------------------------
+# KiCad
+# ---------------------------------------------------------------
+*.kicad_prl
+*-backups/
+fp-info-cache
+_autosave-*
+*.lck
+# vendor STEP models, see hardware/README.md
+hardware/kicad/3dmodels/
+
+# ---------------------------------------------------------------
 # OS / editor
 # ---------------------------------------------------------------
 .DS_Store
@@ -69,9 +80,9 @@ desktop.ini
 # ---------------------------------------------------------------
 # Vivado block-design output generated next to design_1.bd
 # ---------------------------------------------------------------
-fpga/bd/design_1/ip/
-fpga/bd/design_1/hdl/
-fpga/bd/design_1/sim/
-fpga/bd/design_1/synth/
-fpga/bd/design_1/ipshared/
+**/bd/design_1/ip/
+**/bd/design_1/hdl/
+**/bd/design_1/sim/
+**/bd/design_1/synth/
+**/bd/design_1/ipshared/
 build/
